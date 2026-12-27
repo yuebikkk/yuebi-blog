@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+.next/
+
+# Production
+/build
+
+# Misc
+.DS_Store
+*.pem
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local env files
+.env*.local
+.env
+
+# Vercel
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# IDE files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# OS generated files
+Thumbs.db 
+public/music/*.flac
+public/music/*.mp3
+
+# Stats persistence
+.stats.json
+
+# Deploy
+deploy.log
+.deploy.lock
+
+# Nested repo artifacts
+rainmorime-template/
+
+# Binary assets are tracked as .b64 text; decoded copies are build artifacts
+public/fonts/Dosis/Dosis-Light.ttf
+public/fonts/Willful/
+public/fonts/ZELDA Free.otf
+assets/RM.jpg
+docs/preview.png
+
+# Lockfile not committed (installed per package.json)
+package-lock.json
