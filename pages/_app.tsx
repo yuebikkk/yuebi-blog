@@ -9,7 +9,7 @@ import MainLayout from '../components/layout/MainLayout';
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
   const pageWrapperRef = useRef<HTMLDivElement>(null);
-  const isStandalone = router.pathname === '/game' || router.pathname.startsWith('/life/');
+  const isStandalone = router.pathname === '/game' || router.pathname.startsWith('/game/') || router.pathname.startsWith('/web/') || router.pathname.startsWith('/life/') || router.pathname.startsWith('/blog/');
 
   return (
     <AppProvider>

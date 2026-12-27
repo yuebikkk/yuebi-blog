@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import styles from '../styles/Home.module.scss';
+import type { GetStaticProps } from 'next';
 import { useApp } from '../contexts/AppContext';
 import { useTransition } from '../contexts/TransitionContext';
-import NavigationColumns from '../components/layout/NavigationColumns';
+import NavigationColumns, { type HomePreviewData } from '../components/layout/NavigationColumns';
+import { getAllPosts } from '../lib/blog';
+import { webProjects } from '../data/projects';
 
-export default function Home() {
+export default function Home({ previewData }: { previewData: HomePreviewData }) {
   const router = useRouter();
   const { navigateTo } = useTransition();
   const {
@@ -56,8 +58,23 @@ export default function Home() {
           handleColumnClick={handleColumnClick}
           handleColumnMouseEnter={handleColumnMouseEnter}
           handleColumnMouseLeave={handleColumnMouseLeave}
+          previewData={previewData}
         />
       </div>
     </>
   );
 }
+
+export const getStaticProps: GetStaticProps<{ previewData: HomePreviewData }> = async () => {
+  const posts = getAllPosts();
+  return {
+    props: {
+      previewData: {
+        postCount: posts.length,
+        projectCount: webProjects.length,
+        latestPostTitle: posts[0]?.title || '',
+        latestPostDate: posts[0]?.date || '',
+      },
+    },
+  };
+};

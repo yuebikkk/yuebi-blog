@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:atom="http://www.w3.org/2005/Atom"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Yuebiの博客</title>
+    <link>https://yuebikkk.github.io/yuebi-blog/</link>
+    <description>Personal blog</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 27 Dec 2026 15:50:17 GMT</lastBuildDate>
+    <atom:link href="https://yuebikkk.github.io/yuebi-blog/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>当AI什么都能做，我们还剩下什么？</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/what-remains-in-ai-era/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/what-remains-in-ai-era/</guid>
+      <pubDate>Wed, 20 May 2026 00:00:00 GMT</pubDate>
+      <description>AI 能写诗、剪视频、复刻风格——如果它连「感动」都能模拟，人类的底牌还剩几张？</description>
+    </item>
+    <item>
+      <title>共享的代价</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/cost-of-sharing/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/cost-of-sharing/</guid>
+      <pubDate>Sun, 29 Mar 2026 00:00:00 GMT</pubDate>
+      <description>我们搭好梯子，你们只管爬；我们承担后果，你们置身事外——这还叫「共享」吗？</description>
+    </item>
+    <item>
+      <title>Alist被收购：一场将「信任」放进收购合同的开源悲剧</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/alist-acquisition/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/alist-acquisition/</guid>
+      <pubDate>Wed, 03 Dec 2025 00:00:00 GMT</pubDate>
+      <description>一位被社区视为英雄的开发者，一笔不透明的交易，一场差点成功的「信任投毒」——Alist 事件全程复盘与反思。</description>
+    </item>
+    <item>
+      <title>这不就有AP了嘛</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/ap-port-forwarding/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/ap-port-forwarding/</guid>
+      <pubDate>Sat, 29 Nov 2025 00:00:00 GMT</pubDate>
+      <description>在夹缝中生存：用 Android 中转 + 端口转发 + OpenVPN，打通高三教学楼与宿舍的通信链路。</description>
+    </item>
+    <item>
+      <title>键盘记录器 2.0</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/keylogger-2/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/keylogger-2/</guid>
+      <pubDate>Tue, 25 Nov 2025 00:00:00 GMT</pubDate>
+      <description>给键盘记录器加上自动上传：Alist API 对接、日志轮转与 curl 上传的完整实现。</description>
+    </item>
+    <item>
+      <title>网络通知</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/network-notice/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/network-notice/</guid>
+      <pubDate>Wed, 27 Aug 2025 00:00:00 GMT</pubDate>
+      <description>关于服务器 IP 迁移、C100 WiFi 与新配置方式的重要通知。</description>
+    </item>
+    <item>
+      <title>写一个高考倒计时！</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/gaokao-countdown/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/gaokao-countdown/</guid>
+      <pubDate>Sun, 17 Aug 2025 00:00:00 GMT</pubDate>
+      <description>作为高三党日复一日太无聊啦，于是给高考倒计时小工具加了「魔法」——考试切换、点击波纹、双击加油。</description>
+    </item>
+    <item>
+      <title>欢迎来到高三</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/welcome-to-senior-three/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/welcome-to-senior-three/</guid>
+      <pubDate>Sat, 09 Aug 2025 00:00:00 GMT</pubDate>
+      <description>在夹缝中生存 1——阴暗的高三教学楼、诡异的网段与 ARP 之谜。</description>
+    </item>
+    <item>
+      <title>学生目录计划</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/student-directory-plan/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/student-directory-plan/</guid>
+      <pubDate>Sat, 26 Jul 2025 00:00:00 GMT</pubDate>
+      <description>学生目录团队为学生提供网络服务的计划大纲——从教师目录获得灵感，为学生搭建校园内网文件服务。</description>
+    </item>
+    <item>
+      <title>Hello World</title>
+      <link>https://yuebikkk.github.io/yuebi-blog/blog/hello-world/</link>
+      <guid isPermaLink="true">https://yuebikkk.github.io/yuebi-blog/blog/hello-world/</guid>
+      <pubDate>Fri, 25 Jul 2025 00:00:00 GMT</pubDate>
+      <description>博客的第一篇文章——一切的开始。</description>
+    </item>
+  </channel>
+</rss>

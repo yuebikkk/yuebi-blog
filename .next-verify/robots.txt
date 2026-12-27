@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yuebikkk.github.io/yuebi-blog/sitemap.xml

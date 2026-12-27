@@ -1,51 +1,27 @@
-/* styles/BlogPostCard.module.scss — Signal Fragment Card */
+// 博文信号卡 — 圆角 HUD 卡片
 
 .card {
   position: relative;
   display: flex;
   flex-direction: row;
   width: 100%;
-  text-decoration: none;
-  color: inherit;
-  background-color: transparent;
-  border: 1px solid rgba(var(--ark-border-rgb), 0.4);
+  color: var(--ark-text);
+  background: rgba(var(--ark-primary-rgb), 0.04);
+  border: 1px solid rgba(var(--ark-primary-rgb), 0.16);
+  border-radius: 12px;
   padding: 0;
-  transition: border-color 0.4s ease, background-color 0.4s ease;
-  box-sizing: border-box;
   overflow: hidden;
-  cursor: none;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 2px;
-    height: 100%;
-    background: var(--ark-border);
-    opacity: 0.3;
-    transition: opacity 0.4s ease, background 0.4s ease, width 0.4s ease,
-                box-shadow 0.4s ease;
-  }
+  cursor: pointer;
+  transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
 
   &:hover {
-    border-color: var(--ark-border);
-    background-color: rgba(var(--ark-secondary-rgb), 0.06);
-
-    &::before {
-      opacity: 1;
-      width: 3px;
-      background: var(--ark-primary);
-      box-shadow: 0 0 8px rgba(var(--ark-primary-rgb), 0.25);
-    }
-
-    .cardIndex {
-      color: var(--ark-primary);
-      opacity: 0.9;
-    }
+    border-color: rgba(var(--ark-primary-rgb), 0.55);
+    background-color: rgba(var(--ark-primary-rgb), 0.075);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
 
     .cardTitle {
-      color: var(--ark-text);
+      color: var(--ark-primary);
     }
 
     .cardArrow {
@@ -53,30 +29,62 @@
       transform: translateX(0);
     }
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--ark-primary);
+    outline-offset: 2px;
+  }
+}
+
+.cardFeatured {
+  background: linear-gradient(135deg, rgba(var(--ark-primary-rgb), 0.11), rgba(var(--ark-primary-rgb), 0.035));
+  border-color: rgba(var(--ark-primary-rgb), 0.38);
+
+  .cardTitle {
+    font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  }
+
+  .cardExcerpt {
+    -webkit-line-clamp: 3;
+  }
 }
 
 .cardInner {
   display: flex;
   flex-direction: row;
   width: 100%;
-  padding: 20px 24px 20px 20px;
-  gap: 20px;
+  padding: 20px 22px 18px;
+  gap: 16px;
+}
+
+.cardIndexCol {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 26px;
+  padding-top: 2px;
 }
 
 .cardIndex {
-  font-family: 'Dosis', monospace;
-  font-size: var(--fs-2xs);
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--ark-text-secondary);
-  opacity: 0.35;
-  letter-spacing: 0.15em;
-  writing-mode: vertical-lr;
-  text-orientation: mixed;
-  flex-shrink: 0;
-  line-height: 1;
-  transition: color 0.4s ease, opacity 0.4s ease;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
+  opacity: 0.55;
+  letter-spacing: 0.12em;
+}
+
+.featuredBadge {
+  writing-mode: vertical-rl;
+  font-family: var(--font-cn);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--ark-primary);
+  padding: 8px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(var(--ark-primary-rgb), 0.35);
+  background: rgba(var(--ark-primary-rgb), 0.1);
 }
 
 .cardContent {
@@ -84,7 +92,7 @@
   flex-direction: column;
   flex-grow: 1;
   min-width: 0;
-  gap: 8px;
+  gap: 9px;
 }
 
 .cardHeader {
@@ -95,34 +103,30 @@
 }
 
 .cardTitle {
-  font-family: var(--font-hud);
-  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
-  font-weight: 500;
+  font-family: var(--font-cn);
+  font-size: 15.5px;
+  font-weight: 600;
   color: var(--ark-text);
   margin: 0;
-  letter-spacing: 0.03em;
-  line-height: 1.4;
-  transition: color 0.3s ease;
-  flex-shrink: 1;
-  min-width: 0;
+  letter-spacing: 0.4px;
+  line-height: 1.45;
+  transition: color 0.25s ease;
 }
 
 .cardDate {
-  font-family: 'Dosis', monospace;
-  font-size: var(--fs-2xs);
+  font-family: var(--font-mono);
+  font-size: 11px;
   color: var(--ark-text-secondary);
-  opacity: 0.4;
-  letter-spacing: 0.12em;
+  opacity: 0.7;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .cardExcerpt {
-  font-family: var(--font-hud);
-  font-size: var(--fs-base);
+  font-family: var(--font-cn);
+  font-size: 12.5px;
   color: var(--ark-text-secondary);
-  line-height: 1.7;
-  opacity: 0.55;
+  line-height: 1.75;
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -136,7 +140,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 4px;
+  margin-top: 2px;
+  flex-wrap: wrap;
 }
 
 .cardTags {
@@ -146,82 +151,56 @@
 }
 
 .cardTag {
-  font-family: 'Dosis', monospace;
-  font-size: var(--fs-2xs);
+  font-family: var(--font-cn);
+  font-size: 10.5px;
   color: var(--ark-text-secondary);
-  opacity: 0.45;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 1px 0;
-  transition: color 0.3s ease, opacity 0.3s ease;
+  letter-spacing: 0.4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(var(--ark-primary-rgb), 0.06);
+  border: 1px solid rgba(var(--ark-primary-rgb), 0.2);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 
   &::before {
     content: '#';
-    opacity: 0.5;
+    margin-right: 2px;
+    opacity: 0.6;
+  }
+
+  &:hover {
+    color: var(--ark-primary);
+    border-color: rgba(var(--ark-primary-rgb), 0.55);
+    background: rgba(var(--ark-primary-rgb), 0.14);
   }
 }
 
-.card:hover .cardTag {
-  opacity: 0.7;
-}
-
 .cardReadingTime {
-  font-family: 'Dosis', monospace;
-  font-size: var(--fs-2xs);
+  font-family: var(--font-cn);
+  font-size: 11px;
   color: var(--ark-text-secondary);
-  opacity: 0.3;
-  letter-spacing: 0.1em;
+  opacity: 0.7;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .cardArrow {
-  font-family: 'Dosis', monospace;
-  font-size: var(--fs-base);
-  color: var(--ark-text-secondary);
+  font-family: var(--font-hud);
+  font-size: 16px;
+  color: var(--ark-primary);
   opacity: 0;
   transform: translateX(-6px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
   flex-shrink: 0;
   align-self: center;
 }
 
-// ===== Inverted mode =====
-:global(.inverted) {
-  .card {
-    border-color: rgba(var(--ark-border-rgb), 0.3);
-
-    &::before {
-      background: var(--ark-border);
-    }
-
-    &:hover {
-      background-color: rgba(var(--ark-primary-rgb), 0.04);
-
-      &::before {
-        background: var(--ark-primary);
-        box-shadow: 0 0 8px rgba(var(--ark-primary-rgb), 0.2);
-      }
-    }
-  }
-
-  .cardTitle {
-    color: var(--ark-text);
-  }
-
-  .cardTag {
-    color: var(--ark-text-secondary);
-  }
-}
-
-// ===== Responsive =====
 @media (max-width: 767px) {
   .cardInner {
-    padding: 16px 16px 16px 14px;
-    gap: 12px;
+    padding: 16px 16px 14px;
+    gap: 10px;
   }
 
-  .cardIndex {
+  .cardIndexCol {
     display: none;
   }
 
@@ -232,9 +211,5 @@
   .cardHeader {
     flex-direction: column;
     gap: 4px;
-  }
-
-  .cardDate {
-    order: -1;
   }
 }

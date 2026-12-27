@@ -1,3 +1,4 @@
+import { BASE_PATH } from '../lib/assetPath';
 import type { Project } from '../types';
 
 // ============================================================
@@ -20,11 +21,10 @@ export const webProjects: Project[] = [
     link: '#',
     liveUrl: 'http://10.88.202.54',
     githubUrl: 'https://github.com/YuebiTTT/classroom-networking',
-    imageUrl: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Student+Directory',
+    imageUrl: `${BASE_PATH}/covers/student-directory.svg`,
     galleryImages: [
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Student+Dir+Home' },
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=VPN+Status' },
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Shared+Files' },
+      { src: `${BASE_PATH}/covers/student-directory.svg` },
+      { src: `${BASE_PATH}/covers/student-directory-detail.svg` },
     ],
     articleContent: `一个诞生于校园内网的学生文件服务。
 
@@ -48,10 +48,10 @@ export const webProjects: Project[] = [
       '服务器 IP 泄露应急迁移与公告体系',
     ],
     link: '#',
-    imageUrl: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Random+VPN',
+    imageUrl: `${BASE_PATH}/covers/random-vpn.svg`,
     galleryImages: [
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=OpenVPN+Tunnel' },
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=AP+Relay' },
+      { src: `${BASE_PATH}/covers/random-vpn.svg` },
+      { src: `${BASE_PATH}/covers/random-vpn-detail.svg` },
     ],
     articleContent: `学生目录最重要的服务之一，也是风险最大的一个。
 
@@ -75,10 +75,10 @@ export const webProjects: Project[] = [
     link: '#',
     liveUrl: 'https://yuebittt.github.io/Countdown/',
     githubUrl: 'https://github.com/YuebiTTT/Countdown',
-    imageUrl: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Gaokao+Countdown',
+    imageUrl: `${BASE_PATH}/covers/gaokao-countdown.svg`,
     galleryImages: [
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Ripple+Effect' },
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Cheer+Mode' },
+      { src: `${BASE_PATH}/covers/gaokao-countdown.svg` },
+      { src: `${BASE_PATH}/covers/gaokao-countdown-detail.svg` },
     ],
     articleContent: `高三的日子里每天刷题、背书、考试循环，某天突然想要一个能提醒我距高考还有多久、还能给我加油打气的小工具。
 
@@ -101,9 +101,10 @@ export const webProjects: Project[] = [
     ],
     link: '#',
     githubUrl: 'https://github.com/YuebiTTT/Keylogger_server',
-    imageUrl: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Keylogger+2.0',
+    imageUrl: `${BASE_PATH}/covers/keylogger-2.svg`,
     galleryImages: [
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Log+Upload' },
+      { src: `${BASE_PATH}/covers/keylogger-2.svg` },
+      { src: `${BASE_PATH}/covers/keylogger-2-detail.svg` },
     ],
     articleContent: `1.0 版可以详细记录按键及所操作的窗口，但各班安装后要挨个去看日志实在太麻烦，于是有了 2.0：把日志自动上传到服务器。
 
@@ -125,9 +126,12 @@ C++ 发请求用 curl，解析返回用 json.hpp。为了解决多网卡 IP 混�
     ],
     link: '#',
     githubUrl: 'https://github.com/YuebiTTT/NmapGuard',
-    imageUrl: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=NmapGuard',
-    galleryImages: [],
-    articleContent: `一个用 C++ 写的 Windows 端口扫描检测与自动拦截工具。当有人（比如 nmap）扫描你的机器时自动发现并封锁来源，保护内网机器的隐蔽性。`,
+    imageUrl: `${BASE_PATH}/covers/nmapguard.svg`,
+    galleryImages: [
+      { src: `${BASE_PATH}/covers/nmapguard.svg` },
+      { src: `${BASE_PATH}/covers/nmapguard-detail.svg` },
+    ],
+    articleContent: `Windows 端口扫描检测与自动拦截工具。监听本机连接行为，识别高频端口探测特征，发现扫描来源后自动写入防火墙规则拦截，适合放在内网服务器或个人主机上做基础防护。`,
   },
   {
     id: 6,
@@ -144,9 +148,10 @@ C++ 发请求用 curl，解析返回用 json.hpp。为了解决多网卡 IP 混�
     link: '#',
     liveUrl: 'https://yuebittt.github.io/qingzhou/',
     githubUrl: 'https://github.com/YuebiTTT/qingzhou',
-    imageUrl: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Qingzhou',
+    imageUrl: `${BASE_PATH}/covers/qingzhou.svg`,
     galleryImages: [
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Start+Page' },
+      { src: `${BASE_PATH}/covers/qingzhou.svg` },
+      { src: `${BASE_PATH}/covers/qingzhou-detail.svg` },
     ],
     articleContent: `轻舟——一个极简美观的浏览器起始页。就是每天打开浏览器第一眼看到的那块地方，值得认真对待。`,
   },
@@ -164,9 +169,10 @@ C++ 发请求用 curl，解析返回用 json.hpp。为了解决多网卡 IP 混�
     ],
     link: '#',
     githubUrl: 'https://github.com/YuebiTTT/openlist_beautification',
-    imageUrl: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Alist+Theme',
+    imageUrl: `${BASE_PATH}/covers/openlist-theme.svg`,
     galleryImages: [
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=alist-beautification' },
+      { src: `${BASE_PATH}/covers/openlist-theme.svg` },
+      { src: `${BASE_PATH}/covers/openlist-theme-detail.svg` },
     ],
     articleContent: `alist 动态美化方案，适用于内网无网环境——在校园内网里没有公网 CDN 可用，一切样式都要自己带。Alist 被收购风波后，同步维护了 OpenList 版本。仓库：YuebiTTT/alist-beautification 与 YuebiTTT/openlist_beautification。`,
   },
@@ -196,9 +202,10 @@ export const earlyProjects: Project[] = [
     link: '#',
     liveUrl: 'https://yuebittt.github.io/',
     githubUrl: 'https://github.com/YuebiTTT/yuebittt.github.io',
-    imageUrl: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Old+Blog',
+    imageUrl: `${BASE_PATH}/covers/old-blog.svg`,
     galleryImages: [
-      { src: 'https://placehold.co/800x450/0d0d0d/b2f2bb?text=Hexo+Butterfly' },
+      { src: `${BASE_PATH}/covers/old-blog.svg` },
+      { src: `${BASE_PATH}/covers/old-blog-detail.svg` },
     ],
     articleContent: `也许放不下昔日，但新的篇章总要开启。
 

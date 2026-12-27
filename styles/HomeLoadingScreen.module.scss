@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Dosis';
-  src: url('/fonts/Dosis/Dosis-Light.ttf') format('truetype');
+  src: url('../public/fonts/Dosis/Dosis-Light.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: 'ZeldaFont';
-  src: url('/fonts/ZELDA Free.otf') format('opentype');
+  src: url('../public/fonts/ZELDA Free.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -59,7 +59,7 @@
   background-color: var(--main-dark);
   background-image:
     linear-gradient(rgba(20, 20, 20, 0.9), rgba(15, 15, 15, 0.95)),
-    url('/images/texture-noise.png');
+    url('../public/images/texture-noise.png');
   background-blend-mode: overlay;
   opacity: 0.9;
   overflow: hidden;
@@ -417,6 +417,39 @@
 }
 
 // ===== Progress area =====
+.skipButton {
+  position: absolute;
+  right: 3%;
+  bottom: 3.5%;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border: 1px solid rgba(178, 242, 187, 0.3);
+  border-radius: 999px;
+  background: rgba(18, 22, 20, 0.72);
+  color: rgba(220, 235, 223, 0.85);
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+
+  span {
+    font-size: 0.65rem;
+    opacity: 0.5;
+    letter-spacing: 0.12em;
+  }
+
+  &:hover {
+    border-color: #b2f2bb;
+    background: rgba(178, 242, 187, 0.14);
+    color: #d9ffe0;
+  }
+}
+
 .progress_area {
   position: absolute;
   bottom: 8%;

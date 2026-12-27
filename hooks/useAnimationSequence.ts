@@ -32,12 +32,12 @@ export default function useAnimationSequence(): AnimationSequenceState {
     } else {
       setTimeout(() => {
         setLeftPanelAnimated(true);
-        setTimeout(() => { setLeversVisible(true); }, 800);
-      }, 200);
-      setTimeout(() => { setLinesAnimated(true); }, 1000);
-      setTimeout(() => { setHudVisible(true); }, 2200);
-      setTimeout(() => { setTextVisible(true); }, 2500);
-      setTimeout(() => { setAnimationsComplete(true); }, 4200);
+        setTimeout(() => { setLeversVisible(true); }, 450);
+      }, 80);
+      setTimeout(() => { setLinesAnimated(true); }, 350);
+      setTimeout(() => { setHudVisible(true); }, 800);
+      setTimeout(() => { setTextVisible(true); }, 1000);
+      setTimeout(() => { setAnimationsComplete(true); }, 1800);
     }
   };
 

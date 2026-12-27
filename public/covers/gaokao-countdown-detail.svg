@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111716"/><stop offset="1" stop-color="#1c2522"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b2f2bb" stop-opacity="0.16"/><stop offset="1" stop-color="#b2f2bb" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b2f2bb" stroke-opacity="0.055"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <circle cx="400" cy="250" r="270" fill="url(#glow)"/>
+  <rect x="18" y="18" width="764" height="464" rx="22" fill="none" stroke="#b2f2bb" stroke-opacity="0.25"/>
+  <g fill="#b2f2bb" opacity="0.8" font-family="monospace" font-size="13" letter-spacing="2">
+    <text x="42" y="54">COUNTDOWN MODULE</text>
+    <text x="758" y="54" text-anchor="end">DETAIL // 02</text>
+  </g>
+  
+    <rect x="225" y="140" width="350" height="220" rx="20" fill="rgba(0,0,0,0.28)" stroke="#b2f2bb" stroke-width="1.5"/>
+    <text x="400" y="285" text-anchor="middle" font-family="Consolas, monospace" font-size="112" font-weight="700" fill="#b2f2bb" letter-spacing="8">162</text>
+    <text x="400" y="330" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#b2f2bb" opacity="0.8" letter-spacing="6">双击开启加油模式</text>
+    <rect x="110" y="395" width="18" height="8" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="147" y="385" width="18" height="18" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="184" y="375" width="18" height="28" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="221" y="365" width="18" height="38" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="258" y="395" width="18" height="8" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="295" y="385" width="18" height="18" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="332" y="375" width="18" height="28" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="369" y="365" width="18" height="38" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="406" y="395" width="18" height="8" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="443" y="385" width="18" height="18" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="480" y="375" width="18" height="28" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="517" y="365" width="18" height="38" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="554" y="395" width="18" height="8" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="591" y="385" width="18" height="18" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="628" y="375" width="18" height="28" rx="3" fill="#b2f2bb" opacity="0.35"/><rect x="665" y="365" width="18" height="38" rx="3" fill="#b2f2bb" opacity="0.35"/>
+  <g font-family="'Microsoft YaHei', sans-serif" fill="#e8f2ec">
+    <text x="44" y="450" font-size="20" font-weight="600" letter-spacing="2">前端交互</text>
+    <text x="756" y="450" text-anchor="end" font-family="monospace" font-size="13" fill="#b2f2bb" opacity="0.8">YUEBI // ARCHIVE</text>
+  </g>
+</svg>

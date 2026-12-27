@@ -70,6 +70,23 @@ function BlogDetailContent({ meta, mdxSource, allPosts }: BlogPostPageProps) {
   const contentBodyRef = useRef<HTMLDivElement>(null);
   const [entered, setEntered] = useState(false);
   const [titleDone, setTitleDone] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+    const onScroll = () => {
+      const max = wrapper.scrollHeight - wrapper.clientHeight;
+      setReadProgress(max > 0 ? Math.min(1, Math.max(0, wrapper.scrollTop / max)) : 0);
+    };
+    onScroll();
+    wrapper.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      wrapper.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   // Title character reveal animation
   useEffect(() => {
@@ -138,7 +155,7 @@ function BlogDetailContent({ meta, mdxSource, allPosts }: BlogPostPageProps) {
 
   const handleBack = useCallback((e: React.MouseEvent) => {
     e.preventDefault();
-    navigateTo('/blog');
+    navigateTo('/content#blog');
   }, [navigateTo]);
 
   // Right nav: active section tracking
@@ -201,6 +218,9 @@ function BlogDetailContent({ meta, mdxSource, allPosts }: BlogPostPageProps) {
 
   return (
     <div ref={wrapperRef} className={`${styles.pageWrapper} ${isInverted ? hudStyles.inverted : ''}`}>
+      <div className={styles.progressBarTrack} aria-hidden="true">
+        <div className={styles.progressBarFill} style={{ transform: `scaleX(${readProgress})` }} />
+      </div>
       <Head>
         <title>{`${meta.title} // Blog`}</title>
         <meta name="description" content={meta.excerpt} />
@@ -281,7 +301,7 @@ function BlogDetailContent({ meta, mdxSource, allPosts }: BlogPostPageProps) {
               </a>
             ) : (
               <a
-                href="/blog"
+                href="/content#blog"
                 className={`${styles.footerNavButton} ${styles.footerNavPrev}`}
                 onClick={handleBack}
                 data-cursor-label="BACK"
@@ -302,7 +322,7 @@ function BlogDetailContent({ meta, mdxSource, allPosts }: BlogPostPageProps) {
               </a>
             ) : (
               <a
-                href="/blog"
+                href="/content#blog"
                 className={`${styles.footerNavButton} ${styles.footerNavNext}`}
                 onClick={handleBack}
                 data-cursor-label="BACK"
@@ -317,7 +337,7 @@ function BlogDetailContent({ meta, mdxSource, allPosts }: BlogPostPageProps) {
 
       {/* ===== RIGHT NAV ===== */}
       <nav className={`${styles.rightNav} ${isPastHeader ? styles.visible : ''}`}>
-        <button className={styles.rightNavBack} onClick={handleBack} data-cursor-label="BACK" aria-label="BACK" />
+        <button type="button" className={styles.rightNavBack} onClick={handleBack} data-cursor-label="BACK" aria-label="BACK" />
         <div className={styles.rightNavDivider} />
         {navItems.map((nav) => (
           <button
@@ -337,7 +357,7 @@ function BlogDetailContent({ meta, mdxSource, allPosts }: BlogPostPageProps) {
 export const getStaticPaths: GetStaticPaths = async () => {
   const slugs = getPostSlugs();
   const paths = slugs.map((slug) => ({ params: { slug } }));
-  return { paths, fallback: true };
+  return { paths, fallback: false };
 };
 
 export const getStaticProps: GetStaticProps<BlogPostPageProps> = async ({ params }) => {

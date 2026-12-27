@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111716"/><stop offset="1" stop-color="#1c2522"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b2f2bb" stop-opacity="0.16"/><stop offset="1" stop-color="#b2f2bb" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b2f2bb" stroke-opacity="0.055"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+  <circle cx="400" cy="250" r="270" fill="url(#glow)"/>
+  <rect x="18" y="18" width="764" height="464" rx="22" fill="none" stroke="#b2f2bb" stroke-opacity="0.25"/>
+  <g fill="#b2f2bb" opacity="0.8" font-family="monospace" font-size="13" letter-spacing="2">
+    <text x="42" y="54">OFFLINE UI / DUAL BUILD</text>
+    <text x="758" y="54" text-anchor="end">DETAIL // 02</text>
+  </g>
+  
+    <g transform="translate(250,145)"><rect width="260" height="170" rx="16" fill="#16201c" stroke="#b2f2bb" stroke-width="2" opacity="1"/><rect x="22" y="30" width="90" height="14" rx="7" fill="#b2f2bb" opacity="0.75"/><rect x="22" y="62" width="200" height="8" rx="4" fill="#b2f2bb" opacity="0.25"/><rect x="22" y="82" width="170" height="8" rx="4" fill="#b2f2bb" opacity="0.25"/><circle cx="220" cy="135" r="16" fill="#b2f2bb" opacity="0.25"/></g><g transform="translate(288,183)"><rect width="260" height="170" rx="16" fill="#16201c" stroke="#b2f2bb" stroke-width="2" opacity="0.85"/><rect x="22" y="30" width="90" height="14" rx="7" fill="#b2f2bb" opacity="0.75"/><rect x="22" y="62" width="200" height="8" rx="4" fill="#b2f2bb" opacity="0.25"/><rect x="22" y="82" width="170" height="8" rx="4" fill="#b2f2bb" opacity="0.25"/><circle cx="220" cy="135" r="16" fill="#b2f2bb" opacity="0.5"/></g><g transform="translate(326,221)"><rect width="260" height="170" rx="16" fill="#16201c" stroke="#b2f2bb" stroke-width="2" opacity="0.7"/><rect x="22" y="30" width="90" height="14" rx="7" fill="#b2f2bb" opacity="0.75"/><rect x="22" y="62" width="200" height="8" rx="4" fill="#b2f2bb" opacity="0.25"/><rect x="22" y="82" width="170" height="8" rx="4" fill="#b2f2bb" opacity="0.25"/><circle cx="220" cy="135" r="16" fill="#b2f2bb" opacity="0.75"/></g>
+  <g font-family="'Microsoft YaHei', sans-serif" fill="#e8f2ec">
+    <text x="44" y="450" font-size="20" font-weight="600" letter-spacing="2">开源美化</text>
+    <text x="756" y="450" text-anchor="end" font-family="monospace" font-size="13" fill="#b2f2bb" opacity="0.8">YUEBI // ARCHIVE</text>
+  </g>
+</svg>

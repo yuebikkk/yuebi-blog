@@ -2,7 +2,6 @@
 
 Place your `.mp3` or `.flac` files here for the music player.
 
-The default playlist in `components/interactive/MusicPlayer.tsx` references `example.mp3`.
-Rename your file accordingly or update the playlist array in the component.
+The playlist in `components/interactive/MusicPlayer.tsx` lists the tracks served from this folder.
 
-> Audio files are excluded from git via `.gitignore`.
+> `.mp3` and `.flac` files are excluded from git via `.gitignore`. Tracked tracks are stored as `.mp3.b64` next to the audio files and decoded by `scripts/decode-b64.mjs` before dev/build.

@@ -20,7 +20,7 @@ const LOG_ENTRIES = [
   { threshold: 97, text: "WELCOME BACK." },
 ];
 
-const MIN_DISPLAY_TIME = 1800;
+const MIN_DISPLAY_TIME = 700;
 
 export const useLoadingSystem = (startLogging: boolean = true) => {
   const [loading, setLoading] = useState(true);
@@ -46,7 +46,7 @@ export const useLoadingSystem = (startLogging: boolean = true) => {
       }
       const line = logQueueRef.current.shift()!;
       setLogLines(prev => [...prev, line]);
-    }, 70);
+    }, 30);
   }, []);
 
   useEffect(() => {
@@ -72,9 +72,7 @@ export const useLoadingSystem = (startLogging: boolean = true) => {
           welcomeMessageCountsRef.current[log.text] = count + 1;
         } else {
           processedLogTextsRef.current.add(log.text);
-          const numLines = Math.random() < 0.2
-            ? Math.floor(Math.random() * 6) + 3
-            : Math.floor(Math.random() * 3) + 2;
+          const numLines = Math.floor(Math.random() * 2) + 2;
           let lastPct = 0;
           for (let i = 1; i <= numLines; i++) {
             let pct: number;
@@ -105,7 +103,7 @@ export const useLoadingSystem = (startLogging: boolean = true) => {
     let drainPollId: ReturnType<typeof setTimeout> | null = null;
     const interval = setInterval(() => {
       setProgress(prev => {
-        const next = Math.min(prev + (Math.random() * 3.0 + 0.5), 100);
+        const next = Math.min(prev + (Math.random() * 5.0 + 4.0), 100);
         generateLogLine(next);
         if (next >= 100) {
           clearInterval(interval);
@@ -122,7 +120,7 @@ export const useLoadingSystem = (startLogging: boolean = true) => {
         }
         return next;
       });
-    }, 80);
+    }, 60);
     return () => {
       clearInterval(interval);
       if (drainPollId !== null) clearTimeout(drainPollId);

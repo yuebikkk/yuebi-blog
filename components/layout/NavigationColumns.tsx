@@ -1,11 +1,33 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import styles from '../../styles/Home.module.scss';
 import VerticalShinyText from '../shared/VerticalShinyText';
 import ActivationLever from '../interactive/ActivationLever';
 import { useApp } from '../../contexts/AppContext';
 
-const sectionNames = ["PORTFOLIO", "EXPERIENCE", "BLOG", "LIFE", "CONTACT", "ABOUT"];
+const SECTION_META = [
+  { en: 'PORTFOLIO', code: 'SEC-01', desc: 'Student directory, campus VPN relay and interface experiments.', badge: 'ARCHIVE' },
+  { en: 'EXPERIENCE', code: 'SEC-02', desc: 'Timeline slices from classroom maintenance to campus intranets.', badge: 'TIMELINE' },
+  { en: 'BLOG', code: 'SEC-03', desc: 'Surviving in the Gap series, networking notes and AI thoughts.', badge: 'SIGNAL LOG' },
+  { en: 'LIFE', code: 'SEC-04', desc: 'Minecraft servers, games and small creative signals off-screen.', badge: 'BUFFER' },
+  { en: 'CONTACT', code: 'SEC-05', desc: 'Send an uplink or lock onto a radar channel to reach me.', badge: 'UPLINK' },
+  { en: 'ABOUT', code: 'SEC-06', desc: 'Telemetry, runtime status and the readme of this terminal.', badge: 'README' },
+];
+
+const STREAM_GLYPHS = ['0', '1', 'A', 'F', '7', '3', 'E', 'B', '9', 'C', '5', 'D'];
+
+export interface HomePreviewData {
+  postCount: number;
+  projectCount: number;
+  latestPostTitle: string;
+  latestPostDate: string;
+}
+
+interface PreviewState {
+  index: number;
+  left: number;
+  top: number;
+}
 
 export default function NavigationColumns({
   activeSection,
@@ -24,6 +46,10 @@ export default function NavigationColumns({
   handleColumnClick,
   handleColumnMouseEnter,
   handleColumnMouseLeave,
+  previewData,
+}: {
+  previewData?: HomePreviewData;
+  [key: string]: any;
 }) {
   const {
     handleActivateTesseract, isTesseractActivated,
@@ -33,6 +59,16 @@ export default function NavigationColumns({
   } = useApp();
 
   const rightPanelRef = useRef<HTMLDivElement>(null);
+  const [preview, setPreview] = useState<PreviewState | null>(null);
+
+  const openPreview = (index: number, el: HTMLElement) => {
+    if (window.matchMedia('(max-width: 1023px)').matches) return;
+    const rect = el.getBoundingClientRect();
+    const cardW = 256;
+    const left = Math.max(16, Math.min(window.innerWidth - cardW - 16, rect.left + rect.width / 2 - cardW / 2));
+    const top = Math.max(80, Math.min(window.innerHeight - 240, rect.bottom - 248));
+    setPreview({ index, left, top });
+  };
 
   useEffect(() => {
     if (!mainVisible) return;
@@ -65,16 +101,15 @@ export default function NavigationColumns({
     };
   }, [mainVisible]);
 
+  const previewMeta = preview ? SECTION_META[preview.index] : null;
+
   return (
     <main
       className={styles.mainLayout}
       style={{ opacity: 1, pointerEvents: 'auto' }}
     >
-      {/* 导航列（桌面端垂直列 / 平板移动端横向条） */}
       <div className={`${styles.rightPanel}${columnPhase === 'retracting' ? ` ${styles.columnsRetracting}` : ''}`} ref={rightPanelRef}>
-        {/* 移动端面板 — 桌面端 LeftPanel 完整移植 */}
         <div className={styles.mobilePanel}>
-          {/* 顶部行: 电量 + 拉杆 */}
           <div className={styles.mobilePanelTopRow}>
             <div className={styles.mobilePanelPower}>
               <div className={styles.batteryIcon}>
@@ -111,10 +146,8 @@ export default function NavigationColumns({
             </div>
           </div>
 
-          {/* RM Logo — 弹性填充中央区域 */}
           <div className={styles.mobilePanelLogo} />
 
-          {/* 底部行: 盲文(左) + 命运文字(右) */}
           <div className={styles.mobilePanelBottomRow}>
             <div className={styles.mobilePanelBraille}>⠝⠊⠕⠍⠡⠸⠬⠉⠄⠅⠢⠛⠳</div>
             <div className={`${styles.mobilePanelFate} ${isFateTypingActive ? styles.mobilePanelTyping : ''}`}>
@@ -123,7 +156,6 @@ export default function NavigationColumns({
           </div>
         </div>
 
-        {/* Vertical lines */}
         {[...Array(7)].map((_, index) => {
           const lineLeftPercentage = index * 16;
           const isPulsingNormal = pulsingNormalIndices?.includes(index);
@@ -132,9 +164,9 @@ export default function NavigationColumns({
             <div
               key={`line-${index}`}
               className={`
-                ${styles.verticalLine} 
-                ${linesAnimated ? styles.animated : ''} 
-                ${isPulsingNormal ? styles.pulsing : ''} 
+                ${styles.verticalLine}
+                ${linesAnimated ? styles.animated : ''}
+                ${isPulsingNormal ? styles.pulsing : ''}
                 ${isPulsingReverse ? styles.pulsingReverse : ''}
               `}
               style={{ left: `${lineLeftPercentage}%` }}
@@ -142,9 +174,8 @@ export default function NavigationColumns({
           );
         })}
 
-        {/* Navigation columns */}
-        {sectionNames.map((name, index) => {
-          const columnPercentage = index * 16;
+        {SECTION_META.map((meta, index) => {
+          const name = meta.en;
           const hudText = randomHudTexts[index + 1] || `DATA-Ø0${index + 1}`;
 
           const tasks = Array.from({ length: 30 }, (_, i) => {
@@ -155,11 +186,27 @@ export default function NavigationColumns({
           return (
             <div
               key={name}
+              role="button"
+              tabIndex={animationsComplete ? 0 : -1}
+              aria-label={name}
               className={`${styles.column} ${styles['column' + index]} ${!animationsComplete ? styles.nonInteractive : ''}`}
-              onClick={animationsComplete ? () => handleColumnClick(index) : null}
-              onMouseEnter={() => handleColumnMouseEnter(index)}
-              onMouseLeave={() => handleColumnMouseLeave(index)}
+              onClick={animationsComplete ? () => handleColumnClick(index) : undefined}
+              onKeyDown={(e) => {
+                if (animationsComplete && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  handleColumnClick(index);
+                }
+              }}
+              onMouseEnter={(e) => { handleColumnMouseEnter(index); openPreview(index, e.currentTarget); }}
+              onMouseLeave={() => { handleColumnMouseLeave(index); setPreview(null); }}
+              onFocus={(e) => { handleColumnMouseEnter(index); openPreview(index, e.currentTarget); }}
+              onBlur={() => { handleColumnMouseLeave(index); setPreview(null); }}
             >
+              <div className={styles.columnBarHeader}>
+                <span className={styles.columnBarZh}>{meta.en}</span>
+                <span className={styles.columnBarEn}>SEC-0{index + 1}</span>
+              </div>
+
               <div className={styles.verticalText}>
                 {name.split('').map((char, charIdx) => {
                   const delay = `${charIdx * 0.005}s`;
@@ -175,6 +222,8 @@ export default function NavigationColumns({
                   );
                 })}
               </div>
+
+
               <div className={styles.hudOverlay}>
                 {index === 0 && (
                   <div className={styles.taskContainer}>
@@ -206,6 +255,25 @@ export default function NavigationColumns({
                     <div className={`${styles.branchContainer} ${styles.branch4} ${styles.leftBranch}`}>
                       <span className={styles.branchSquare}></span>
                       <pre className={styles.branchText}>{branchText4}</pre>
+                    </div>
+                  </>
+                )}
+                {index === 2 && (
+                  <>
+                    <div className={styles.blogStream} aria-hidden="true">
+                      {Array.from({ length: 10 }).map((_, sIdx) => (
+                        <span
+                          key={sIdx}
+                          style={{ left: `${8 + sIdx * 9}%`, animationDelay: `${(sIdx % 5) * 0.45}s`, animationDuration: `${2.6 + (sIdx % 4) * 0.6}s` }}
+                        >
+                          {Array.from({ length: 8 }).map((__, cIdx) => (
+                            <i key={cIdx}>{STREAM_GLYPHS[(sIdx * 3 + cIdx * 2) % STREAM_GLYPHS.length]}</i>
+                          ))}
+                        </span>
+                      ))}
+                    </div>
+                    <div className={styles.blogDocLines} aria-hidden="true">
+                      <i /><i /><i /><i /><i />
                     </div>
                   </>
                 )}
@@ -242,8 +310,34 @@ export default function NavigationColumns({
             </div>
           );
         })}
-
       </div>
+
+            {preview && previewMeta && (
+        <div
+          className={styles.columnPreviewCard}
+          style={{ left: preview.left, top: preview.top }}
+        >
+          <div className={styles.previewTop}>
+            <span className={styles.previewCode}>{previewMeta.code}</span>
+            <span className={styles.previewBadge}>{previewMeta.badge}</span>
+          </div>
+          <div className={styles.previewZh}>{previewMeta.en}</div>
+          <p className={styles.previewDesc}>{previewMeta.desc}</p>
+          {preview.index === 2 && previewData?.latestPostTitle && (
+            <div className={styles.previewLatest}>
+              <span>LATEST: {previewData.latestPostTitle}</span>
+            </div>
+          )}
+          {previewData && (preview.index === 2 || preview.index === 0) && (
+            <div className={styles.previewStat}>
+              {preview.index === 2
+                ? `${previewData.postCount} POSTS IN ARCHIVE`
+                : `${previewData.projectCount} CORE PROJECTS`}
+            </div>
+          )}
+          <div className={styles.previewHint}>CLICK OR PRESS ENTER →</div>
+        </div>
+      )}
     </main>
   );
 }

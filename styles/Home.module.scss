@@ -3,6 +3,7 @@
 @import 'columns';
 @import 'sections';
 @import 'layout';
+@import 'polish';
 
 .container {
   width: 100%;
@@ -17,17 +18,21 @@
 // 负色 (Inverted) 效果
 .inverted {
   // 覆盖 CSS 变量以应用粉紫色主题
-  --ark-primary: #E08FFF; 
-  --ark-primary-rgb: 224, 143, 255;
-  --ark-highlight-green: #E08FFF; 
-  --ark-highlight-green-rgb: 224, 143, 255;
-  
-  // 手动模拟反转核心颜色
-  --ark-dark-blue: #f0f0f0; // 浅灰色背景
-  --ark-text: #222222;     // 深灰色文字
-  --ark-border: rgba(0, 0, 0, 0.3); // 深色透明边框
-  --ark-border-rgb: 0, 0, 0;
-  --ark-text-secondary: #555555; // 中深灰次要文字
+  --ark-primary: #c45de8;
+  --ark-primary-rgb: 196, 93, 232;
+  --ark-highlight-green: #c45de8;
+  --ark-highlight-green-rgb: 196, 93, 232;
+
+  --ark-dark-blue: #f3f1f6;
+  --ark-dark-blue-rgb: 243, 241, 246;
+  --ark-text: #241c2c;
+  --ark-border: rgba(90, 45, 120, 0.2);
+  --ark-border-rgb: 90, 45, 120;
+  --ark-secondary-rgb: 196, 93, 232;
+  --ark-text-secondary: rgba(60, 45, 75, 0.68);
+  --ark-text-secondary-rgb: 60, 45, 75;
+  --ark-surface: rgba(196, 93, 232, 0.06);
+  --ark-surface-hover: rgba(196, 93, 232, 0.12);
   
   // 特定元素样式覆盖
   &.container {

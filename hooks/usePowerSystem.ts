@@ -34,6 +34,15 @@ export default function usePowerSystem(mainVisible: boolean): PowerSystemState {
     });
   };
 
+  const boostPower = (amount = 15) => {
+    setPowerLevel(prev => Math.min(100, prev + amount));
+  };
+
+  const drainPower = (amount = 20) => {
+    setIsDischarging(false);
+    setPowerLevel(prev => Math.max(0, prev - amount));
+  };
+
   // Discharge lever pull handler
   const handleDischargeLeverPull = () => {
     if (powerLevel === 100 && !isDischarging) {
@@ -100,6 +109,8 @@ export default function usePowerSystem(mainVisible: boolean): PowerSystemState {
     isTesseractActivated,
     isDischarging,
     chargeBattery,
+    boostPower,
+    drainPower,
     handleDischargeLeverPull,
     handleActivateTesseract,
     deactivateTesseract,

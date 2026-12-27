@@ -10,6 +10,8 @@ import { useResponsive } from '../../hooks/useMediaQuery';
 import CustomCursor from '../interactive/CustomCursor';
 import HomeLoadingScreen from '../shared/HomeLoadingScreen';
 import MusicPlayer from '../interactive/MusicPlayer';
+import TerminalLauncher from '../interactive/TerminalLauncher';
+import SignalTerminal from '../interactive/SignalTerminal';
 import GlobalHud from './GlobalHud';
 import LeftPanel from './LeftPanel';
 
@@ -230,6 +232,13 @@ export default function MainLayout({ children }) {
           />
         </>
       )}
+      {mainVisible && (
+        <>
+          <SignalTerminal />
+          <TerminalLauncher />
+        </>
+      )}
+
       <div style={{
         opacity: mainVisible ? 1 : 0,
         pointerEvents: mainVisible ? 'auto' : 'none',
@@ -258,6 +267,7 @@ export default function MainLayout({ children }) {
           <button
             className={`${styles.bottomBarBtn} ${drawerOpen ? styles.bottomBarActive : ''}`}
             onClick={toggleDrawer}
+            aria-label="菜单"
           >
             <span className={styles.bottomBarIcon}>{drawerOpen ? '✕' : '☰'}</span>
             <span className={styles.bottomBarIndicator} />

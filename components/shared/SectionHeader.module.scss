@@ -1,0 +1,88 @@
+.sectionHeader {
+  width: 100%;
+  margin-bottom: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(var(--ark-primary-rgb), 0.18);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 84px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ark-primary);
+    box-shadow: 0 0 10px rgba(var(--ark-primary-rgb), 0.35);
+  }
+}
+
+.kickerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kickerDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ark-primary);
+  box-shadow: 0 0 8px rgba(var(--ark-primary-rgb), 0.6);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ark-primary);
+}
+
+.enTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--ark-text-secondary);
+  opacity: 0.65;
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-family: 'Dosis', 'Montserrat', monospace;
+  font-size: clamp(22px, 2.2vw, 30px);
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ark-text);
+  letter-spacing: 3px;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.meta {
+  font-family: var(--font-cn);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--ark-primary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(var(--ark-primary-rgb), 0.08);
+  border: 1px solid rgba(var(--ark-primary-rgb), 0.22);
+}
+
+.desc {
+  font-family: var(--font-cn);
+  font-size: 12.5px;
+  color: var(--ark-text-secondary);
+  line-height: 1.7;
+  margin: 10px 0 0;
+  opacity: 0.85;
+}

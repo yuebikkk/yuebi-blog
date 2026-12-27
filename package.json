@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "predev": "node scripts/decode-b64.mjs",
-    "prebuild": "node scripts/decode-b64.mjs",
+    "predev": "node scripts/decode-b64.mjs && node scripts/generate-static.mjs",
+    "prebuild": "node scripts/decode-b64.mjs && node scripts/generate-static.mjs",
     "dev": "node server.js",
     "build": "next build",
+    "build:pages": "node scripts/decode-b64.mjs && node scripts/generate-static.mjs && cross-env NEXT_BUILD_TARGET=pages next build && node scripts/clean-export.mjs",
     "start": "cross-env NODE_ENV=production node server.js",
     "lint": "next lint"
   },

@@ -1,0 +1,77 @@
+.launcher {
+  position: fixed;
+  right: 28px;
+  bottom: 78px;
+  z-index: 998;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(14, 20, 17, 0.78);
+  border: 1px solid rgba(178, 242, 187, 0.32);
+  color: var(--ark-primary);
+  font-family: 'Dosis', monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  cursor: none;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    background: rgba(178, 242, 187, 0.12);
+    border-color: var(--ark-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 16px rgba(178, 242, 187, 0.14);
+  }
+
+  @media (max-width: 1023px) {
+    cursor: pointer;
+  }
+}
+
+.prompt {
+  font-weight: 700;
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.kbd {
+  font-family: 'Dosis', monospace;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid rgba(178, 242, 187, 0.28);
+  color: rgba(178, 242, 187, 0.75);
+  background: rgba(178, 242, 187, 0.05);
+}
+
+:global(.inverted) .launcher {
+  background: rgba(248, 248, 252, 0.88);
+  box-shadow: 0 6px 24px rgba(60, 40, 90, 0.12);
+
+  &:hover {
+    background: rgba(196, 93, 232, 0.1);
+  }
+}
+
+@media (max-width: 767px) {
+  .launcher {
+    right: 14px;
+    bottom: 68px;
+    height: 32px;
+    padding: 0 12px;
+    font-size: 11px;
+    gap: 7px;
+  }
+
+  .kbd {
+    display: none;
+  }
+}

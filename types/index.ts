@@ -126,6 +126,8 @@ export interface PowerSystemState {
   isTesseractActivated: boolean;
   isDischarging: boolean;
   chargeBattery: () => void;
+  boostPower: (amount?: number) => void;
+  drainPower: (amount?: number) => void;
   handleDischargeLeverPull: () => void;
   handleActivateTesseract: () => void;
   deactivateTesseract: () => void;

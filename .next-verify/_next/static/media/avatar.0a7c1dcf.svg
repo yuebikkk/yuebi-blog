@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none">
+  <!-- YUEBI avatar — HUD corner brackets -->
+  <g stroke="#b2f2bb" stroke-width="2" opacity="0.55">
+    <line x1="40" y1="40" x2="100" y2="40"/><line x1="40" y1="40" x2="40" y2="100"/>
+    <line x1="360" y1="40" x2="300" y2="40"/><line x1="360" y1="40" x2="360" y2="100"/>
+    <line x1="40" y1="360" x2="100" y2="360"/><line x1="40" y1="360" x2="40" y2="300"/>
+    <line x1="360" y1="360" x2="300" y2="360"/><line x1="360" y1="360" x2="360" y2="300"/>
+  </g>
+
+  <!-- crosshair -->
+  <g stroke="#b2f2bb" stroke-width="1" opacity="0.3">
+    <line x1="200" y1="34" x2="200" y2="58"/>
+    <line x1="200" y1="342" x2="200" y2="366"/>
+    <line x1="34" y1="200" x2="58" y2="200"/>
+    <line x1="342" y1="200" x2="366" y2="200"/>
+  </g>
+
+  <!-- scanning ring -->
+  <circle cx="200" cy="200" r="120" stroke="#b2f2bb" stroke-width="1" opacity="0.35" stroke-dasharray="4 10 2 8"/>
+
+  <!-- pen nib (悦笔) -->
+  <g transform="translate(200,205)">
+    <!-- nib body -->
+    <path d="M0 62 C -26 28 -30 -4 -22 -38 C -16 -62 -8 -76 0 -88 C 8 -76 16 -62 22 -38 C 30 -4 26 28 0 62 Z"
+          fill="none" stroke="#b2f2bb" stroke-width="3" opacity="0.9"/>
+    <!-- nib slit & breather hole -->
+    <line x1="0" y1="14" x2="0" y2="60" stroke="#b2f2bb" stroke-width="2" opacity="0.9"/>
+    <circle cx="0" cy="-6" r="9" fill="none" stroke="#b2f2bb" stroke-width="2" opacity="0.9"/>
+    <!-- ink dot -->
+    <circle cx="0" cy="78" r="4" fill="#b2f2bb" opacity="0.9"/>
+  </g>
+
+  <!-- circuit traces -->
+  <g stroke="#b2f2bb" stroke-width="1.5" opacity="0.4" fill="none">
+    <path d="M118 90 L142 90 L156 104"/>
+    <circle cx="116" cy="90" r="3" fill="#b2f2bb" stroke="none" opacity="0.6"/>
+    <path d="M282 310 L258 310 L244 296"/>
+    <circle cx="284" cy="310" r="3" fill="#b2f2bb" stroke="none" opacity="0.6"/>
+  </g>
+
+  <!-- identifier text -->
+  <text x="200" y="352" text-anchor="middle" fill="#b2f2bb" font-family="monospace" font-size="18" letter-spacing="6" opacity="0.85">YUEBI</text>
+  <text x="200" y="52" text-anchor="middle" fill="#b2f2bb" font-family="monospace" font-size="10" letter-spacing="3" opacity="0.55">SYS.ID_01001010</text>
+</svg>

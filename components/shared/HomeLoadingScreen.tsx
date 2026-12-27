@@ -11,9 +11,34 @@ const HomeLoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
   const [visible, setVisible] = useState(true);
   const [startLogging, setStartLogging] = useState(false);
   const { progress, logLines, showSplitLines, loading } = useLoadingSystem(startLogging);
-  
+
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
+  const completedRef = useRef(false);
+
+  const finishImmediately = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    setStartLogging(false);
+    try { sessionStorage.setItem('yuebi:booted', '1'); } catch {}
+    onCompleteRef.current();
+    setVisible(false);
+  };
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem('yuebi:booted') === '1') {
+        finishImmediately();
+        return;
+      }
+    } catch {}
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') finishImmediately();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // DOM refs
   const wastelandBgRef = useRef<HTMLDivElement>(null);
@@ -69,10 +94,10 @@ const HomeLoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         // Call HUD animations
         hudRef.current?.initAnimations();
       }, [], 0.5)
-      .to(logoRef.current?.container || null, { opacity: 0.15, duration: 1.0, ease: 'power2.inOut' }, 3.5)
-      .to(consoleRef.current?.container || null, { opacity: 1, duration: 0.7, ease: 'none' }, 3.5)
-      .to(progressAreaRef.current, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 3.5)
-      .call(() => setStartLogging(true), [], 4.0); // Start logging after logo dims and console appears
+      .to(logoRef.current?.container || null, { opacity: 0.15, duration: 0.6, ease: 'power2.inOut' }, 1.2)
+      .to(consoleRef.current?.container || null, { opacity: 1, duration: 0.45, ease: 'none' }, 1.2)
+      .to(progressAreaRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 1.25)
+      .call(() => { if (!completedRef.current) setStartLogging(true); }, [], 1.4);
 
     return () => {
       timelines.forEach(tl => tl.kill());
@@ -90,23 +115,32 @@ const HomeLoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
   useEffect(() => {
     if (loading) return;
 
-    if (onCompleteRef.current) onCompleteRef.current();
+    if (completedRef.current || !visible || !loadingScreenRef.current) {
+      if (!completedRef.current) {
+        completedRef.current = true;
+        try { sessionStorage.setItem('yuebi:booted', '1'); } catch {}
+        if (onCompleteRef.current) onCompleteRef.current();
+      }
+      setVisible(false);
+      return;
+    }
 
     const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wipeDur = reducedMotion ? 0.6 : 1.2;
     const subDur = reducedMotion ? 0.3 : 0.5;
 
+    const wipeTargets = [wastelandBgRef.current, loadingScreenRef.current].filter(Boolean);
     const exitTl = gsap.timeline({
       onComplete: () => setVisible(false),
     });
 
-    exitTl.fromTo([wastelandBgRef.current, loadingScreenRef.current],
+    exitTl.fromTo(wipeTargets,
       { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' },
       { clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)', duration: wipeDur, ease: 'power2.inOut' },
       0,
     );
 
-    exitTl.to([wastelandBgRef.current, loadingScreenRef.current], {
+    exitTl.to(wipeTargets, {
       opacity: 0, duration: wipeDur + 0.3, ease: 'power2.inOut',
     }, 0);
 
@@ -121,7 +155,7 @@ const HomeLoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
     if (extraElements.length > 0) exitTl.to(extraElements, { opacity: 0, duration: subDur * 0.7 }, 0);
 
     return () => { exitTl.kill(); };
-  }, [loading]);
+  }, [loading, visible]);
 
   return visible ? (
     <>
@@ -153,6 +187,10 @@ const HomeLoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
             </div>
           </div>
         </div>
+
+        <button type="button" className={styles.skipButton} onClick={finishImmediately}>
+          跳过引导 <span>ESC</span>
+        </button>
       </div>
     </>
   ) : null;

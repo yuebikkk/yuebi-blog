@@ -1,16 +1,20 @@
 /* MDX 文章内容样式 — 信号碎片阅读视图 */
 
 .h1 {
-  font-family: var(--font-hud);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 500;
+  font-family: var(--font-cn);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  font-weight: 600;
   color: var(--ark-text);
-  margin: 0;
-  padding-top: 2em;
-  padding-bottom: calc(0.6em + 12px);
-  border-bottom: 1px solid rgba(var(--ark-border-rgb), 0.2);
-  letter-spacing: 0.02em;
-  line-height: 1.35;
+  margin: 0 0 1em;
+  padding-top: 1.2em;
+  padding-bottom: 0.7em;
+  border-bottom: 1px solid rgba(var(--ark-border-rgb), 0.16);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+
+  &:first-child {
+    padding-top: 0.2em;
+  }
 }
 
 .h2 {
@@ -203,25 +207,67 @@
   border: 1px solid rgba(var(--ark-border-rgb), 0.1);
 }
 
+.codeBlockWrap {
+  margin: 0 0 26px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(var(--ark-border-rgb), 0.2);
+  background: rgba(8, 12, 11, 0.5);
+  text-align: left;
+}
+
+.codeBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(var(--ark-primary-rgb), 0.07);
+  border-bottom: 1px solid rgba(var(--ark-border-rgb), 0.16);
+}
+
+.codeLang {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 1.6px;
+  color: var(--ark-primary);
+}
+
+.copyBtn {
+  font-family: var(--font-cn);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--ark-primary-rgb), 0.3);
+  background: transparent;
+  color: var(--ark-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background: var(--ark-primary);
+    color: #151818;
+  }
+}
+
 .codeBlock {
   font-family: var(--font-mono);
-  font-size: var(--fs-body);
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--ark-border-rgb), 0.12);
-  border-radius: 3px;
-  padding: 18px 20px;
-  padding-top: calc(18px + 1.8em);
-  padding-bottom: calc(18px + 1.8em);
+  font-size: var(--fs-base);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 16px 18px;
   overflow-x: auto;
   margin: 0;
   line-height: 1.7;
+  text-align: left;
 
   code {
     background: none;
     padding: 0;
     border: none;
     color: var(--ark-text);
-    opacity: 0.9;
+    opacity: 0.92;
+    font-family: inherit;
   }
 }
 

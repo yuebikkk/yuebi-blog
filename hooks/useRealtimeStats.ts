@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import type { RealtimeStatsState } from '../types';
+import { IS_STATIC_EXPORT } from '../lib/assetPath';
 
 function formatTime(date: Date): string {
   return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}:${String(date.getSeconds()).padStart(2, '0')}`;
@@ -89,7 +90,25 @@ export default function useRealtimeStats(): RealtimeStatsState {
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
-    init();
+    if (IS_STATIC_EXPORT) {
+      runtimeOriginRef.current = { server: 0, local: Date.now() };
+      setCurrentVisitors(1);
+      try {
+        const counted = sessionStorage.getItem('yuebi_visit_counted');
+        let visits = Number(localStorage.getItem('yuebi_local_visits') || '0') || 0;
+        if (!counted) {
+          visits += 1;
+          localStorage.setItem('yuebi_local_visits', String(visits));
+          sessionStorage.setItem('yuebi_visit_counted', '1');
+        }
+        setTotalVisits(visits);
+      } catch {
+        setTotalVisits(1);
+      }
+      if (!document.hidden) startRuntimeTick();
+    } else {
+      init();
+    }
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibility);

@@ -1,0 +1,130 @@
+{
+  "posts": [
+    {
+      "slug": "what-remains-in-ai-era",
+      "title": "当AI什么都能做，我们还剩下什么？",
+      "date": "2026-05-20",
+      "excerpt": "AI 能写诗、剪视频、复刻风格——如果它连「感动」都能模拟，人类的底牌还剩几张？",
+      "tags": [
+        "反思",
+        "AI"
+      ],
+      "readingTime": "19 min read"
+    },
+    {
+      "slug": "cost-of-sharing",
+      "title": "共享的代价",
+      "date": "2026-03-29",
+      "excerpt": "我们搭好梯子，你们只管爬；我们承担后果，你们置身事外——这还叫「共享」吗？",
+      "tags": [
+        "共享",
+        "反思",
+        "VPN"
+      ],
+      "readingTime": "8 min read"
+    },
+    {
+      "slug": "alist-acquisition",
+      "title": "Alist被收购：一场将「信任」放进收购合同的开源悲剧",
+      "date": "2025-12-03",
+      "excerpt": "一位被社区视为英雄的开发者，一笔不透明的交易，一场差点成功的「信任投毒」——Alist 事件全程复盘与反思。",
+      "tags": [
+        "Alist",
+        "OpenList",
+        "开源",
+        "供应链安全"
+      ],
+      "readingTime": "12 min read"
+    },
+    {
+      "slug": "ap-port-forwarding",
+      "title": "这不就有AP了嘛",
+      "date": "2025-11-29",
+      "excerpt": "在夹缝中生存：用 Android 中转 + 端口转发 + OpenVPN，打通高三教学楼与宿舍的通信链路。",
+      "tags": [
+        "端口转发",
+        "OpenVPN",
+        "校园网络",
+        "高三"
+      ],
+      "readingTime": "7 min read"
+    },
+    {
+      "slug": "keylogger-2",
+      "title": "键盘记录器 2.0",
+      "date": "2025-11-25",
+      "excerpt": "给键盘记录器加上自动上传：Alist API 对接、日志轮转与 curl 上传的完整实现。",
+      "tags": [
+        "键盘记录器",
+        "C++",
+        "Alist",
+        "API",
+        "项目"
+      ],
+      "readingTime": "6 min read"
+    },
+    {
+      "slug": "network-notice",
+      "title": "网络通知",
+      "date": "2025-08-27",
+      "excerpt": "关于服务器 IP 迁移、C100 WiFi 与新配置方式的重要通知。",
+      "tags": [
+        "网络通知",
+        "VPN",
+        "校园网络"
+      ],
+      "readingTime": "3 min read"
+    },
+    {
+      "slug": "gaokao-countdown",
+      "title": "写一个高考倒计时！",
+      "date": "2025-08-17",
+      "excerpt": "作为高三党日复一日太无聊啦，于是给高考倒计时小工具加了「魔法」——考试切换、点击波纹、双击加油。",
+      "tags": [
+        "倒计时",
+        "前端开发",
+        "JavaScript",
+        "GitHub",
+        "项目"
+      ],
+      "readingTime": "8 min read"
+    },
+    {
+      "slug": "welcome-to-senior-three",
+      "title": "欢迎来到高三",
+      "date": "2025-08-09",
+      "excerpt": "在夹缝中生存 1——阴暗的高三教学楼、诡异的网段与 ARP 之谜。",
+      "tags": [
+        "高三",
+        "校园网络",
+        "Computer Network"
+      ],
+      "readingTime": "6 min read"
+    },
+    {
+      "slug": "student-directory-plan",
+      "title": "学生目录计划",
+      "date": "2025-07-26",
+      "excerpt": "学生目录团队为学生提供网络服务的计划大纲——从教师目录获得灵感，为学生搭建校园内网文件服务。",
+      "tags": [
+        "学生目录",
+        "校园网络",
+        "Apache",
+        "项目",
+        "服务器"
+      ],
+      "readingTime": "7 min read"
+    },
+    {
+      "slug": "hello-world",
+      "title": "Hello World",
+      "date": "2025-07-25",
+      "excerpt": "博客的第一篇文章——一切的开始。",
+      "tags": [
+        "博客搭建",
+        "Hexo"
+      ],
+      "readingTime": "1 min read"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import styles from '../../styles/Home.module.scss';
 import ActivationLever from '../interactive/ActivationLever';
+import { HUD_EVENTS, emitHud } from '../../lib/hudEvents';
 
 export default function LeftPanel({
   leftPanelAnimated,
@@ -26,6 +27,7 @@ export default function LeftPanel({
 
   const showBackAndNav =
     leftPanelAnimated && (
+      drawerOpen ||
       activeSection === 'content' ||
       activeSection === 'lifeDetail' ||
       activeSection === 'workDetail' ||
@@ -34,6 +36,8 @@ export default function LeftPanel({
       activeSection === 'blogDetail' ||
       activeSection === 'friendLinkDetail'
     );
+
+  const showHomeBar = leftPanelAnimated && activeSection === 'home';
 
   return (
     <div className={`${styles.leftPanel} ${leftPanelAnimated ? styles.animated : ''} ${drawerOpen ? styles.drawerOpen : ''} ${isStandalone ? styles.standaloneHide : ''}`}>
@@ -60,6 +64,8 @@ export default function LeftPanel({
       className={`${styles.globalBackButton} ${showBackAndNav ? styles.visible : ''}`}
       onClick={handleGlobalBackClick}
       data-cursor-label="BACK"
+      aria-label="BACK"
+      title="Back to home"
     >
     </button>
       <div className={`${styles.globalBackButtonDivider} ${showBackAndNav ? styles.visible : ''}`}></div>
@@ -67,6 +73,7 @@ export default function LeftPanel({
         {navLinks.map((link) => (
           <button
             key={link.label}
+            type="button"
             className={styles.leftNavLink}
             onClick={() => handleLeftNavLinkClick(link)}
           >
@@ -74,13 +81,14 @@ export default function LeftPanel({
           </button>
         ))}
         <button
+          type="button"
           className={styles.leftNavLink}
           onClick={handleFriendsClick}
         >
           Friends
         </button>
       </div>
-      <div className={styles.powerDisplay}>
+      <div className={styles.powerDisplay} title="Charge to 100% for inverted mode">
         <div className={styles.batteryIcon}>
           {[...Array(5)].map((_, i) => {
             const shouldBeFilled = powerLevel >= (i + 1) * 20;
@@ -105,7 +113,35 @@ export default function LeftPanel({
           {displayedEnvParams}
         </pre>
       </div>
-    
+
+      {showHomeBar && (
+        <div className={styles.homeIdentityBar}>
+          <div className={styles.homeIdLeft}>
+            <span className={styles.homeIdKicker}>{isInverted ? 'OVERLOAD PROTOCOL' : 'SIGNAL ONLINE'}</span>
+            <div className={styles.homeIdTitle}>
+              <strong>YUEBI</strong>
+              <span>STILL SURVIVING IN THE GAP</span>
+            </div>
+          </div>
+          <div className={styles.homeIdActions}>
+            <button
+              type="button"
+              className={styles.homeIdChipPrimary}
+              onClick={() => handleLeftNavLinkClick({ label: 'Portfolio', hash: 'works' })}
+            >
+              PORTFOLIO
+            </button>
+            <button
+              type="button"
+              className={styles.homeIdChip}
+              onClick={() => emitHud(HUD_EVENTS.toggleTerminal)}
+              title="Open Signal Terminal (`)"
+            >
+              TERMINAL
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

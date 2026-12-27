@@ -1,6 +1,7 @@
 import React from 'react';
 import type { MDXComponents as MDXComponentsType } from 'mdx/types';
 import styles from '../../styles/MDXContent.module.scss';
+import CodeBlock from './CodeBlock';
 
 const MDXComponents: MDXComponentsType = {
   h1: ({ children }) => <h1 className={styles.h1}>{children}</h1>,
@@ -28,7 +29,7 @@ const MDXComponents: MDXComponentsType = {
   em: ({ children }) => <em className={styles.em}>{children}</em>,
   hr: () => <hr className={styles.hr} />,
   code: ({ children }) => <code className={styles.inlineCode}>{children}</code>,
-  pre: ({ children }) => <pre className={styles.codeBlock}>{children}</pre>,
+  pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
   Lead: ({ children }: { children?: React.ReactNode }) => (
     <p className={styles.lead}>{children}</p>
   ),

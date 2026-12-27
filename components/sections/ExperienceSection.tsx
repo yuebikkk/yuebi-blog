@@ -1,4 +1,5 @@
 import styles from '../../styles/Home.module.scss';
+import SectionHeader from '../shared/SectionHeader';
 
 export default function ExperienceSection({
   experienceSectionRef,
@@ -7,7 +8,12 @@ export default function ExperienceSection({
 }) {
   return (
     <div id="experience-section" ref={experienceSectionRef} className={`${styles.contentSection} ${styles.experienceSection}`}>
-      <h2 className={styles.experienceTitleWithBackground}>EXPERIENCE</h2>
+      <SectionHeader
+        code="SEC-02"
+        title="EXPERIENCE"
+        enTitle="TIMELINE"
+        desc="Timeline slices from classroom maintenance to campus intranet experiments."
+      />
       <div className={styles.experienceTimeline}>
         {experienceData.map((item, index) => (
           <div

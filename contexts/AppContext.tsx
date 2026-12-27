@@ -24,7 +24,7 @@ export function AppProvider({ children }: AppProviderProps) {
   const power = usePowerSystem(mainVisible);
   const {
     powerLevel, isInverted, isTesseractActivated, isDischarging,
-    chargeBattery, handleDischargeLeverPull, handleActivateTesseract,
+    chargeBattery, boostPower, drainPower, handleDischargeLeverPull, handleActivateTesseract,
     deactivateTesseract,
   } = power;
 
@@ -48,7 +48,7 @@ export function AppProvider({ children }: AppProviderProps) {
     columnPhase, retractColumns, expandColumns,
     // Power
     powerLevel, isInverted, isTesseractActivated, isDischarging,
-    chargeBattery, handleDischargeLeverPull, handleActivateTesseract, deactivateTesseract,
+    chargeBattery, boostPower, drainPower, handleDischargeLeverPull, handleActivateTesseract, deactivateTesseract,
     // Stats
     currentTime, runtime, totalVisits, currentVisitors,
     // Typing
@@ -63,7 +63,7 @@ export function AppProvider({ children }: AppProviderProps) {
     pulsingNormalIndices, pulsingReverseIndices, handleLoadingComplete,
     columnPhase, retractColumns, expandColumns,
     powerLevel, isInverted, isTesseractActivated, isDischarging,
-    chargeBattery, handleDischargeLeverPull, handleActivateTesseract, deactivateTesseract,
+    chargeBattery, boostPower, drainPower, handleDischargeLeverPull, handleActivateTesseract, deactivateTesseract,
     currentTime, runtime, totalVisits, currentVisitors,
     displayedFateText, isFateTypingActive,
     displayedEnvParams, isEnvParamsTyping, envData, envDataVersion,

@@ -12,6 +12,7 @@ import BlogSection from '../components/sections/BlogSection';
 import LifeSection from '../components/sections/LifeSection';
 import ContactSection from '../components/sections/ContactSection';
 import AboutSection from '../components/sections/AboutSection';
+import SectionRail from '../components/shared/SectionRail';
 
 import WorkDetailView from '../components/detail/WorkDetailView';
 import ExperienceDetailView from '../components/detail/ExperienceDetailView';
@@ -36,6 +37,15 @@ type DetailMode =
 interface ContentPageProps {
   blogPosts: BlogPostMeta[];
 }
+
+const RAIL_ITEMS = [
+  { id: 'works', label: 'Portfolio', code: '01' },
+  { id: 'experience', label: 'Experience', code: '02' },
+  { id: 'blog', label: 'Blog', code: '03' },
+  { id: 'life', label: 'Life', code: '04' },
+  { id: 'contact', label: 'Contact', code: '05' },
+  { id: 'about', label: 'About', code: '06' },
+];
 
 export default function ContentPage({ blogPosts }: ContentPageProps) {
   const router = useRouter();
@@ -305,6 +315,10 @@ export default function ContentPage({ blogPosts }: ContentPageProps) {
         </div>
       </div>
 
+      {!isDetailMounted && (
+        <SectionRail scrollContainerRef={scrollContainerRef} items={RAIL_ITEMS} />
+      )}
+
       {/* Detail overlay — CSS animated, conditionally rendered */}
       {isDetailMounted && (
         <div
@@ -315,11 +329,12 @@ export default function ContentPage({ blogPosts }: ContentPageProps) {
           onAnimationEnd={handleDetailAnimEnd}
         >
           <button
-            className={styles.globalBackButton}
+            type="button"
+            className={`${styles.globalBackButton} ${styles.visible}`}
             onClick={handleBackFromDetail}
-            style={{ position: 'fixed', zIndex: 10 }}
-          >
-          </button>
+            aria-label="BACK"
+            style={{ position: 'fixed', top: 24, left: 24, right: 'auto', zIndex: 40 }}
+          />
           {detail.type === 'work' && <WorkDetailView item={detail.item} />}
           {detail.type === 'experience' && <ExperienceDetailView item={detail.item} />}
           {detail.type === 'life' && <LifeDetailView item={detail.item} />}

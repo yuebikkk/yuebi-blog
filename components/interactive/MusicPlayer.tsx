@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styles from './MusicPlayer.module.scss';
+import { assetPath } from '../../lib/assetPath';
 
 // 播放器控制图标 (SVG)
 const PlayIcon = () => <svg viewBox="0 0 10 10" width="10" height="10"><polygon points="3,2 8,5 3,8" fill="currentColor" /></svg>;
@@ -16,14 +17,17 @@ const NextIcon = () => <svg viewBox="0 0 10 10" width="10" height="10">
   <rect x="7" y="2" width="1" height="6" fill="currentColor" />
 </svg>;
 
-// Playlist — Replace with your own music files!
-// Place audio files in public/music/ or use external URLs.
 const playlist = [
-  {
-    title: "Your Song Title",
-    artist: "Artist Name",
-    src: "/music/example.mp3"
-  },
+  { title: "The Middle", artist: "Dream Tunes", src: "/music/dream-tunes-the-middle.mp3" },
+  { title: "林宛瑜", artist: "Rapeter", src: "/music/rapeter-lin-wan-yu.mp3" },
+  { title: "我们的旅途", artist: "shourei小N, cookie-NANA, 花玲", src: "/music/shourei-xiaon-our-journey.mp3" },
+  { title: "Better Days", artist: "WIER, Antje Schomaker, Davina Michelle", src: "/music/wier-better-days.mp3" },
+  { title: "星探", artist: "大宽", src: "/music/dakuan-xingtan.mp3" },
+  { title: "唱给你的歌", artist: "大宽, 余声乐队", src: "/music/dakuan-yusheng-sing-for-you.mp3" },
+  { title: "那就下次见", artist: "火鸡", src: "/music/huoji-see-you-next-time.mp3" },
+  { title: "Darling", artist: "朱彦安, Anastasia", src: "/music/zhuyanan-anastasia-darling.mp3" },
+  { title: "New Adventures", artist: "Cyan Hymn", src: "/music/cyan-hymn-new-adventures.mp3" },
+  { title: "Every Time We Touch", artist: "Dream Tunes", src: "/music/dream-tunes-every-time-we-touch.mp3" },
 ];
 
 const DRAG_THRESHOLD = 50; // 拖动切换唱片的最小像素阈值
@@ -230,7 +234,7 @@ const MusicPlayer = ({ powerLevel }: { powerLevel: number }) => {
   // 监听当前歌曲索引变化，自动加载新歌曲并根据当前播放状态决定是否播放
   useEffect(() => {
     if (audioRef.current && playlist[currentTrackIndex]) {
-      const newSrc = playlist[currentTrackIndex].src;
+      const newSrc = assetPath(playlist[currentTrackIndex].src);
       const currentFullSrcPath = audioRef.current.src ? new URL(audioRef.current.src).pathname : null;
       const newFullSrcPath = new URL(newSrc, window.location.origin).pathname;
 
