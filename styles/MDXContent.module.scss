@@ -169,6 +169,19 @@
   opacity: 0.8;
 }
 
+.del {
+  opacity: 0.6;
+}
+
+.img {
+  display: block;
+  max-width: min(100%, 560px);
+  height: auto;
+  margin: 0.4em auto 2em;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--ark-border-rgb), 0.15);
+}
+
 .hr {
   border: none;
   margin: 0;

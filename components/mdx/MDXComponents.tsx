@@ -2,6 +2,7 @@ import React from 'react';
 import type { MDXComponents as MDXComponentsType } from 'mdx/types';
 import styles from '../../styles/MDXContent.module.scss';
 import CodeBlock from './CodeBlock';
+import { assetPath } from '../../lib/assetPath';
 
 const MDXComponents: MDXComponentsType = {
   h1: ({ children }) => <h1 className={styles.h1}>{children}</h1>,
@@ -27,6 +28,15 @@ const MDXComponents: MDXComponentsType = {
       : <strong className={styles.strong}>{children}</strong>;
   },
   em: ({ children }) => <em className={styles.em}>{children}</em>,
+  del: ({ children }) => <del className={styles.del}>{children}</del>,
+  img: ({ src, alt }) => (
+    <img
+      src={typeof src === 'string' ? assetPath(src) : src}
+      alt={alt || ''}
+      loading="lazy"
+      className={styles.img}
+    />
+  ),
   hr: () => <hr className={styles.hr} />,
   code: ({ children }) => <code className={styles.inlineCode}>{children}</code>,
   pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
